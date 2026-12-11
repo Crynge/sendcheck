@@ -1,0 +1,42 @@
+{
+  "comment": "SYNTHETIC sample for sendcheck. The same kind of domain done properly: two SPF includes (expanded here so the lookup count is exact) ending in -all, DMARC p=reject with aggregate reports, a 2048-bit DKIM key (throwaway key generated for this sample, private half discarded), MX, and a website.",
+  "records": {
+    "acme-mail.example": {
+      "TXT": [
+        "v=spf1 include:_spf.google.com include:sendgrid.net -all"
+      ],
+      "MX": [
+        "1 aspmx.l.google.com",
+        "5 alt1.aspmx.l.google.com"
+      ],
+      "A": [
+        "203.0.113.10"
+      ]
+    },
+    "_spf.google.com": {
+      "TXT": [
+        "v=spf1 ip4:203.0.113.0/24 ip4:198.51.100.0/24 ~all"
+      ]
+    },
+    "sendgrid.net": {
+      "TXT": [
+        "v=spf1 ip4:192.0.2.0/24 ~all"
+      ]
+    },
+    "_dmarc.acme-mail.example": {
+      "TXT": [
+        "v=DMARC1; p=reject; rua=mailto:dmarc@acme-mail.example; fo=1"
+      ]
+    },
+    "google._domainkey.acme-mail.example": {
+      "TXT": [
+        "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqYYp1DbRGDSwASavKbn6m9C8GyqGAZQlJUL/BQg5AREc0VoNri2FEgdjQYVztxOifqDnSZVaBb16GtfGfEv2os0zBB+iIfSybCxcqi+72P/kt0WsAgVeQlhvElU1v9HFnwjpwupNBJ+8IUZzMb0uOlsqaxdaJDCURCwEJwaMnlm7XgupBef4BgJ3HGsDWq8vFoEJSlyq7TbBncdRbcJgvwymdhL1sz0ip7iHsBVemfireIJCtaqw9WHzz7bY2oBmtW9dmM4oJPgJUQVRQLYeNJ9NY2NWyjtabNrbsvA+SvByg7oqtL0maqVaDxEuC2PHZPRIP8h7aidgCZ8zX1jzYwIDAQAB"
+      ]
+    },
+    "bounce.acme-mail.example": {
+      "TXT": [
+        "v=spf1 include:sendgrid.net -all"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+# client domain snapshots and reports stay local unless you choose otherwise
+audit.md
+audit.json
+*-dns.json
+!examples/*.json

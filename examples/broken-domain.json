@@ -1,0 +1,30 @@
+{
+  "comment": "SYNTHETIC sample for sendcheck. Invented cold-email domain with the classic accumulated mistakes: eleven SPF includes ending in +all, DMARC parked at p=none with no reports, a 1024-bit DKIM key (throwaway key generated for this sample, private half discarded), and no website. Provider include names are the real published ones; they are deliberately not expanded in this fixture.",
+  "records": {
+    "acme-outreach.example": {
+      "TXT": [
+        "v=spf1 include:_spf.google.com include:sendgrid.net include:mailgun.org include:amazonses.com include:hubspot.net include:_spf.salesforce.com include:spf.protection.outlook.com include:mail.zendesk.com include:_spf.intercom.io include:servers.mcsv.net include:spf.mandrillapp.com +all"
+      ],
+      "MX": [
+        {
+          "preference": 1,
+          "exchange": "aspmx.l.google.com"
+        },
+        {
+          "preference": 5,
+          "exchange": "alt1.aspmx.l.google.com"
+        }
+      ]
+    },
+    "_dmarc.acme-outreach.example": {
+      "TXT": [
+        "v=DMARC1; p=none;"
+      ]
+    },
+    "google._domainkey.acme-outreach.example": {
+      "TXT": [
+        "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCuD1VQPAjkwO1bKtBtXTiQ8m2TuWB0ecBlTCbzjTqHK4VgTDo29pCegEFary+p+ov29nTeIm2+7nIHEGHMzaYMvE81pcfACgT34BANFpZtgI1ItrOJYXpAv9TK0jrpHl/iGleQujLaOWDohzsMzrx2IoREYQg9IT4qSzzj2gwYlQIDAQAB"
+      ]
+    }
+  }
+}
