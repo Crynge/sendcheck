@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests (stdlib only, nothing to install, no keys)
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Smoke-test the offline examples and the CI gates
+        run: |
+          PYTHONPATH=src python -m sendcheck check acme-outreach.example --fixture examples/broken-domain.json --json > /tmp/broken.json
+          PYTHONPATH=src python -m sendcheck check acme-mail.example --fixture examples/healthy-domain.json --mail-from bounce.acme-mail.example --fail-on low --min-score 100
+          PYTHONPATH=src python -m sendcheck check acme-mail.example --fixture examples/healthy-domain.json --explain
+          ! PYTHONPATH=src python -m sendcheck check acme-outreach.example --fixture examples/broken-domain.json --fail-on high
